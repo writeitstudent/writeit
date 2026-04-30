@@ -1,0 +1,570 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Writeit – Health & Social Care Tutor Support</title>
+<link href="https://fonts.googleapis.com/css2?family=Lora:ital,wght@0,400;0,500;0,600;1,400;1,500&family=IBM+Plex+Sans:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --ink:#1a2235;
+  --ink-mid:#3d4a60;
+  --ink-muted:#6b7890;
+  --teal:#0e6b5e;
+  --teal-mid:#1a8c7a;
+  --teal-light:#e4f4f1;
+  --teal-border:#a8d8d0;
+  --cream:#f6f4ef;
+  --cream-dark:#ece9e1;
+  --white:#ffffff;
+  --border:#dbd6cc;
+  --border-light:#edeae3;
+  --r:4px;
+  --rlg:8px;
+}
+html{scroll-behavior:smooth}
+body{font-family:'IBM Plex Sans',sans-serif;color:var(--ink);background:var(--white);overflow-x:hidden;line-height:1.6}
+
+nav{
+  position:sticky;top:0;z-index:100;
+  background:var(--white);border-bottom:1px solid var(--border);
+  display:flex;align-items:center;justify-content:space-between;
+  padding:0 48px;height:62px;
+}
+.brand{font-family:'Lora',serif;font-size:21px;font-weight:600;color:var(--ink);text-decoration:none;letter-spacing:-.01em;display:flex;align-items:center;gap:2px}
+.brand span{color:var(--teal)}
+.brand-tag{font-size:10px;color:var(--teal);border:1px solid var(--teal-border);padding:2px 7px;border-radius:20px;font-family:'IBM Plex Sans',sans-serif;font-weight:500;letter-spacing:.05em;margin-left:8px;align-self:center}
+.nav-links{display:flex;gap:22px;list-style:none;align-items:center}
+.nav-links a{color:var(--ink-muted);text-decoration:none;font-size:13px;font-weight:400;transition:color .18s}
+.nav-links a:hover{color:var(--ink)}
+.nav-btn{background:var(--teal) !important;color:var(--white) !important;padding:7px 18px;border-radius:var(--r);font-weight:500 !important;transition:background .18s !important}
+.nav-btn:hover{background:var(--teal-mid) !important}
+
+.hero{background:var(--cream);border-bottom:1px solid var(--border);padding:76px 48px 68px}
+.hero-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 400px;gap:64px;align-items:center}
+.hero-kicker{display:inline-flex;align-items:center;gap:8px;font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--teal);font-weight:500;margin-bottom:18px}
+.hero-kicker::before{content:'';width:18px;height:1.5px;background:var(--teal)}
+.hero h1{font-family:'Lora',serif;font-size:clamp(32px,4vw,50px);line-height:1.18;color:var(--ink);font-weight:600;margin-bottom:18px;letter-spacing:-.025em}
+.hero h1 em{color:var(--teal);font-style:italic}
+.hero-sub{font-size:15.5px;color:var(--ink-muted);line-height:1.78;margin-bottom:12px;font-weight:300;max-width:500px}
+.hero-sub strong{color:var(--ink);font-weight:500}
+.level-pills{display:flex;flex-wrap:wrap;gap:7px;margin:18px 0 30px}
+.level-pill{font-size:12px;font-weight:500;padding:4px 12px;border-radius:20px;border:1px solid var(--teal-border);color:var(--teal);background:var(--teal-light)}
+.hero-actions{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.btn-teal{background:var(--teal);color:var(--white);padding:12px 24px;border-radius:var(--r);font-size:14px;font-weight:500;text-decoration:none;border:none;cursor:pointer;transition:background .18s,transform .12s;display:inline-block;font-family:'IBM Plex Sans',sans-serif}
+.btn-teal:hover{background:var(--teal-mid);transform:translateY(-1px)}
+.btn-ghost-dark{background:transparent;color:var(--ink);padding:12px 24px;border-radius:var(--r);font-size:14px;font-weight:400;text-decoration:none;border:1.5px solid var(--border);transition:border-color .18s,background .18s;display:inline-block}
+.btn-ghost-dark:hover{border-color:var(--ink-muted);background:var(--cream-dark)}
+
+.hero-aside{background:var(--white);border:1px solid var(--border);border-radius:var(--rlg);padding:28px 24px}
+.aside-title{font-family:'Lora',serif;font-size:15px;font-weight:500;color:var(--ink);margin-bottom:6px}
+.aside-sub{font-size:12px;color:var(--ink-muted);margin-bottom:18px;line-height:1.5}
+.aside-divider{border:none;border-top:1px solid var(--border-light);margin:16px 0}
+.qual-list{display:flex;flex-direction:column;gap:8px}
+.qual-row{display:flex;align-items:center;gap:10px;padding:9px 12px;background:var(--cream);border-radius:var(--r);border:1px solid var(--border-light)}
+.qual-level{font-size:10.5px;font-weight:600;color:var(--white);background:var(--teal);padding:2px 8px;border-radius:20px;white-space:nowrap;min-width:52px;text-align:center}
+.qual-name{font-size:12.5px;color:var(--ink-mid);font-weight:400}
+
+.trust-strip{background:var(--ink);padding:13px 48px;display:flex;align-items:center;justify-content:center;gap:36px;flex-wrap:wrap}
+.trust-item{display:flex;align-items:center;gap:7px;font-size:12px;color:rgba(255,255,255,.6);font-weight:300}
+.trust-dot{width:4px;height:4px;border-radius:50%;background:var(--teal-mid);flex-shrink:0}
+
+.section{padding:72px 48px}
+.section-inner{max-width:1100px;margin:0 auto}
+.kicker{font-size:11px;letter-spacing:.13em;text-transform:uppercase;color:var(--teal);font-weight:500;margin-bottom:10px;display:flex;align-items:center;gap:8px}
+.kicker::before{content:'';width:16px;height:1.5px;background:var(--teal)}
+.sh{font-family:'Lora',serif;font-size:clamp(24px,3vw,34px);color:var(--ink);font-weight:600;line-height:1.25;margin-bottom:10px;letter-spacing:-.02em}
+.ssub{font-size:15px;color:var(--ink-muted);line-height:1.75;max-width:540px;margin-bottom:44px;font-weight:300}
+
+.services-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--border);border:1px solid var(--border);border-radius:var(--rlg);overflow:hidden}
+.svc{background:var(--white);padding:30px 26px;transition:background .18s;cursor:default}
+.svc:hover{background:var(--cream)}
+.svc-icon{width:40px;height:40px;border-radius:var(--r);background:var(--teal-light);border:1px solid var(--teal-border);display:flex;align-items:center;justify-content:center;margin-bottom:14px}
+.svc-icon svg{width:18px;height:18px;stroke:var(--teal);fill:none;stroke-width:1.75}
+.svc h3{font-family:'Lora',serif;font-size:17px;font-weight:500;color:var(--ink);margin-bottom:8px;line-height:1.3}
+.svc p{font-size:13px;color:var(--ink-muted);line-height:1.7;margin-bottom:14px}
+.svc-tag{font-size:11px;color:var(--teal);background:var(--teal-light);padding:2px 9px;border-radius:20px;border:1px solid var(--teal-border);display:inline-block;font-weight:500}
+
+.levels-section{background:var(--cream);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:72px 48px}
+.levels-inner{max-width:1100px;margin:0 auto}
+.levels-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:44px}
+.level-card{background:var(--white);border:1px solid var(--border);border-radius:var(--rlg);padding:24px 20px;transition:border-color .18s,background .18s;cursor:default}
+.level-card:hover{border-color:var(--teal-border);background:var(--teal-light)}
+.lc-badge{display:inline-block;font-size:10.5px;font-weight:600;color:var(--white);background:var(--teal);padding:3px 10px;border-radius:20px;margin-bottom:12px}
+.lc-title{font-family:'Lora',serif;font-size:15px;font-weight:500;color:var(--ink);margin-bottom:6px;line-height:1.3}
+.lc-desc{font-size:12.5px;color:var(--ink-muted);line-height:1.6}
+
+.split-section{padding:72px 48px}
+.split-inner{max-width:1100px;margin:0 auto;display:grid;grid-template-columns:1fr 1fr;gap:72px;align-items:start}
+.why-list{display:flex;flex-direction:column;gap:26px;margin-top:32px}
+.why-row{display:flex;gap:16px;align-items:flex-start}
+.why-icon{width:36px;height:36px;border-radius:50%;background:var(--teal-light);border:1.5px solid var(--teal-border);display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.why-icon svg{width:16px;height:16px;stroke:var(--teal);fill:none;stroke-width:1.75}
+.why-row h4{font-size:14.5px;font-weight:500;color:var(--ink);margin-bottom:4px}
+.why-row p{font-size:13px;color:var(--ink-muted);line-height:1.65}
+
+.tcard{background:var(--cream);border:1px solid var(--border);border-radius:var(--rlg);padding:26px 22px;margin-bottom:16px}
+.tcard:last-child{margin-bottom:0}
+.tcard-stars{color:var(--teal);font-size:13px;letter-spacing:2px;margin-bottom:10px}
+.tcard-quote{font-family:'Lora',serif;font-size:15px;color:var(--ink);line-height:1.65;font-style:italic;margin-bottom:14px}
+.tcard-attr{display:flex;align-items:center;gap:10px}
+.t-av{width:34px;height:34px;border-radius:50%;background:var(--teal-light);display:flex;align-items:center;justify-content:center;font-size:12px;font-weight:600;color:var(--teal);font-family:'Lora',serif;flex-shrink:0;border:1px solid var(--teal-border)}
+.t-name{font-size:13px;font-weight:500;color:var(--ink)}
+.t-role{font-size:11.5px;color:var(--ink-muted)}
+
+.process-section{background:var(--cream);border-top:1px solid var(--border);border-bottom:1px solid var(--border);padding:72px 48px}
+.steps-wrap{max-width:960px;margin:0 auto}
+.steps-row{display:grid;grid-template-columns:repeat(5,1fr);gap:0;position:relative;margin-top:44px}
+.steps-row::before{content:'';position:absolute;top:21px;left:10%;right:10%;height:1px;background:var(--border)}
+.step-item{text-align:center;padding:0 12px}
+.step-n{width:42px;height:42px;border-radius:50%;border:1.5px solid var(--teal);background:var(--white);color:var(--teal);font-family:'Lora',serif;font-size:16px;font-weight:600;display:flex;align-items:center;justify-content:center;margin:0 auto 14px;position:relative;z-index:1}
+.step-item h4{font-family:'Lora',serif;font-size:13.5px;font-weight:500;color:var(--ink);margin-bottom:5px;line-height:1.3}
+.step-item p{font-size:11.5px;color:var(--ink-muted);line-height:1.6}
+
+.faq-section{padding:72px 48px}
+.faq-inner{max-width:740px;margin:0 auto}
+.faq-list{display:flex;flex-direction:column;gap:0;margin-top:36px;border:1px solid var(--border);border-radius:var(--rlg);overflow:hidden}
+.faq-item{border-bottom:1px solid var(--border);background:var(--white)}
+.faq-item:last-child{border-bottom:none}
+.faq-q{padding:17px 22px;font-size:14px;font-weight:500;color:var(--ink);cursor:pointer;display:flex;justify-content:space-between;align-items:center;user-select:none;transition:background .15s;gap:12px}
+.faq-q:hover{background:var(--cream)}
+.faq-q .arrow{font-size:16px;color:var(--teal);transition:transform .25s;display:inline-block;flex-shrink:0}
+.faq-a{padding:0 22px;font-size:13.5px;color:var(--ink-muted);line-height:1.72;max-height:0;overflow:hidden;transition:max-height .3s ease,padding .3s ease}
+.faq-item.open .faq-a{max-height:250px;padding:0 22px 18px}
+.faq-item.open .arrow{transform:rotate(180deg)}
+
+.cta-band{background:var(--ink);padding:72px 48px;text-align:center;position:relative;overflow:hidden}
+.cta-band::before{content:'';position:absolute;top:0;left:0;right:0;height:3px;background:linear-gradient(90deg,transparent,var(--teal),transparent)}
+.cta-band h2{font-family:'Lora',serif;font-size:32px;color:var(--white);font-weight:500;margin-bottom:12px;letter-spacing:-.02em}
+.cta-band p{font-size:15px;color:rgba(255,255,255,.52);margin-bottom:10px;font-weight:300}
+.cta-email-display{font-size:17px;color:var(--white);font-weight:500;margin-bottom:28px;letter-spacing:.01em}
+.cta-email-display a{color:#6dd4c4;text-decoration:none}
+.cta-email-display a:hover{text-decoration:underline}
+.cta-buttons{display:flex;justify-content:center;gap:14px;flex-wrap:wrap}
+.cta-teal{background:var(--teal);color:var(--white);padding:13px 28px;border-radius:var(--r);font-size:14px;font-weight:500;border:none;cursor:pointer;text-decoration:none;display:inline-block;transition:background .18s;font-family:'IBM Plex Sans',sans-serif}
+.cta-teal:hover{background:var(--teal-mid)}
+.cta-ghost{background:transparent;color:rgba(255,255,255,.7);padding:13px 28px;border-radius:var(--r);font-size:14px;font-weight:400;border:1px solid rgba(255,255,255,.22);cursor:pointer;text-decoration:none;display:inline-block;transition:border-color .18s;font-family:'IBM Plex Sans',sans-serif}
+.cta-ghost:hover{border-color:rgba(255,255,255,.55);color:var(--white)}
+.cta-note{margin-top:18px;font-size:12px;color:rgba(255,255,255,.28)}
+
+footer{background:#10141f;padding:48px 48px 28px;border-top:1px solid rgba(255,255,255,.05)}
+.footer-inner{max-width:1100px;margin:0 auto}
+.footer-top{display:grid;grid-template-columns:2.2fr 1fr 1fr 1fr;gap:40px;margin-bottom:36px}
+.f-brand{font-family:'Lora',serif;font-size:18px;color:var(--white);font-weight:600;margin-bottom:4px}
+.f-brand span{color:#2a9c88}
+.f-tagline{font-size:11.5px;color:rgba(255,255,255,.3);margin-bottom:10px;text-transform:uppercase;letter-spacing:.07em}
+.f-desc{font-size:12.5px;color:rgba(255,255,255,.36);line-height:1.7}
+.f-col h5{font-size:10px;text-transform:uppercase;letter-spacing:.12em;color:rgba(255,255,255,.22);margin-bottom:14px;font-weight:500}
+.f-col a{display:block;font-size:12.5px;color:rgba(255,255,255,.48);text-decoration:none;margin-bottom:8px;transition:color .18s}
+.f-col a:hover{color:rgba(255,255,255,.85)}
+.footer-bottom{border-top:1px solid rgba(255,255,255,.05);padding-top:18px;display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px}
+.f-copy{font-size:11.5px;color:rgba(255,255,255,.2)}
+.f-badges{display:flex;gap:8px}
+.f-badge{font-size:10.5px;color:rgba(255,255,255,.25);border:1px solid rgba(255,255,255,.08);padding:3px 9px;border-radius:3px}
+
+@media(max-width:860px){
+  nav{padding:0 20px}
+  .nav-links li:not(:last-child){display:none}
+  .hero-inner,.split-inner{grid-template-columns:1fr;gap:36px}
+  .hero,.section,.levels-section,.split-section,.process-section,.faq-section,.cta-band{padding:56px 20px}
+  .services-grid{grid-template-columns:1fr}
+  .levels-grid{grid-template-columns:1fr 1fr}
+  .steps-row{grid-template-columns:1fr 1fr;gap:24px}
+  .steps-row::before{display:none}
+  .footer-top{grid-template-columns:1fr 1fr;gap:24px}
+  .trust-strip{gap:16px;padding:12px 20px}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#" class="brand">Write<span>it</span><span class="brand-tag">Tutor Support</span></a>
+  <ul class="nav-links">
+    <li><a href="#services">Services</a></li>
+    <li><a href="#levels">Levels</a></li>
+    <li><a href="#why">Why Us</a></li>
+    <li><a href="#process">How It Works</a></li>
+    <li><a href="#faq">FAQ</a></li>
+    <li><a href="#contact" class="nav-btn">Get support now</a></li>
+  </ul>
+</nav>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div>
+      <div class="hero-kicker">Private Tutor &amp; Assessor Support &mdash; UK</div>
+      <h1>Your expert guide through <em>Health &amp; Social Care</em> qualifications.</h1>
+      <p class="hero-sub">Struggling with your assignment? Not sure what your assessor wants? Writeit provides <strong>specialist tutor support</strong> for Health and Social Care students &mdash; from Level 1 through to Level 7. We know exactly what markers are looking for.</p>
+      <div class="level-pills">
+        <span class="level-pill">Level 1</span>
+        <span class="level-pill">Level 2</span>
+        <span class="level-pill">Level 3</span>
+        <span class="level-pill">Level 4</span>
+        <span class="level-pill">Level 5</span>
+        <span class="level-pill">Level 6</span>
+        <span class="level-pill">Level 7</span>
+      </div>
+      <div class="hero-actions">
+        <a href="#contact" class="btn-teal">Get support now</a>
+        <a href="#services" class="btn-ghost-dark">See how we help</a>
+      </div>
+    </div>
+    <div class="hero-aside">
+      <div class="aside-title">Qualifications we support</div>
+      <div class="aside-sub">Health &amp; Social Care and related pathways, all levels</div>
+      <div class="qual-list">
+        <div class="qual-row"><span class="qual-level">L1 &ndash; L2</span><span class="qual-name">BTEC Health &amp; Social Care</span></div>
+        <div class="qual-row"><span class="qual-level">L3</span><span class="qual-name">BTEC / Cache / A-Level HSC</span></div>
+        <div class="qual-row"><span class="qual-level">L4 &ndash; L5</span><span class="qual-name">HNC / HND / Foundation Degree</span></div>
+        <div class="qual-row"><span class="qual-level">L5 &ndash; L6</span><span class="qual-name">BSc / BA Health &amp; Social Care</span></div>
+        <div class="qual-row"><span class="qual-level">L6 &ndash; L7</span><span class="qual-name">Top-up Degree / PGCE / CPD</span></div>
+        <div class="qual-row"><span class="qual-level">L7</span><span class="qual-name">MSc / MA Health &amp; Social Care</span></div>
+      </div>
+      <hr class="aside-divider">
+      <div style="font-size:12px;color:var(--ink-muted);line-height:1.6;text-align:center">
+        Not sure what level you are? <a href="#contact" style="color:var(--teal);font-weight:500">Ask us &mdash; we&rsquo;ll help.</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<div class="trust-strip">
+  <div class="trust-item"><div class="trust-dot"></div>UK-qualified HSC practitioners &amp; assessors</div>
+  <div class="trust-item"><div class="trust-dot"></div>Current with awarding body standards</div>
+  <div class="trust-item"><div class="trust-dot"></div>100% confidential</div>
+  <div class="trust-item"><div class="trust-dot"></div>Plagiarism-free &amp; AI-clean work</div>
+  <div class="trust-item"><div class="trust-dot"></div>Free to enquire</div>
+</div>
+
+<section class="section" id="services">
+  <div class="section-inner">
+    <div class="kicker">What we do</div>
+    <h2 class="sh">Everything you need to pass &mdash; and pass well.</h2>
+    <p class="ssub">Whether you&rsquo;re stuck on a unit, struggling with academic writing, or need your work checked before submission, we&rsquo;ve got you covered.</p>
+    <div class="services-grid">
+
+      <div class="svc">
+        <div class="svc-icon">
+          <svg viewBox="0 0 24 24"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 013 3L7 19l-4 1 1-4L16.5 3.5z"/></svg>
+        </div>
+        <h3>Assignment Guidance &amp; Planning</h3>
+        <p>We break down your assignment brief, explain exactly what the assessor is looking for at your level, and help you build a plan &mdash; so you know what to write before you write a single word.</p>
+        <span class="svc-tag">All levels</span>
+      </div>
+
+      <div class="svc">
+        <div class="svc-icon">
+          <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+        </div>
+        <h3>Research Support</h3>
+        <p>We help you find current, credible academic and professional sources &mdash; journals, policies, legislation, and reports &mdash; and show you how to use them effectively in your work.</p>
+        <span class="svc-tag">Level 3 &ndash; 7</span>
+      </div>
+
+      <div class="svc">
+        <div class="svc-icon">
+          <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
+        </div>
+        <h3>Proofreading &amp; Editing</h3>
+        <p>We review your draft for grammar, structure, academic tone, referencing, and argument clarity &mdash; giving you detailed feedback so you understand every correction made.</p>
+        <span class="svc-tag">All levels</span>
+      </div>
+
+      <div class="svc">
+        <div class="svc-icon">
+          <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+        </div>
+        <h3>AI Content Reduction</h3>
+        <p>Used AI tools to help draft your work? We rewrite and humanise AI-generated content so it reads authentically, flows naturally, and won&rsquo;t be flagged by your institution&rsquo;s detection tools.</p>
+        <span class="svc-tag">All levels</span>
+      </div>
+
+      <div class="svc">
+        <div class="svc-icon">
+          <svg viewBox="0 0 24 24"><path d="M9 11l3 3L22 4"/><path d="M21 12v7a2 2 0 01-2 2H5a2 2 0 01-2-2V5a2 2 0 012-2h11"/></svg>
+        </div>
+        <h3>Work Cleaning &amp; Polishing</h3>
+        <p>We clean up messy drafts &mdash; fixing formatting, removing irrelevant content, improving flow, and ensuring your submission looks and reads like the work of a confident, capable student.</p>
+        <span class="svc-tag">All levels</span>
+      </div>
+
+      <div class="svc">
+        <div class="svc-icon">
+          <svg viewBox="0 0 24 24"><path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87"/><path d="M16 3.13a4 4 0 010 7.75"/></svg>
+        </div>
+        <h3>Assessor Insight &amp; Criteria Coaching</h3>
+        <p>We know what assessors and tutors look for because we work alongside them. We coach you on how to meet Pass, Merit, and Distinction criteria &mdash; and how to evidence your knowledge properly.</p>
+        <span class="svc-tag">Level 2 &ndash; 7</span>
+      </div>
+
+    </div>
+  </div>
+</section>
+
+<section class="levels-section" id="levels">
+  <div class="levels-inner">
+    <div class="kicker">Levels we cover</div>
+    <h2 class="sh">From first steps to postgraduate &mdash; we&rsquo;re with you all the way.</h2>
+    <p class="ssub">Our tutors have supported students at every stage of the Health &amp; Social Care education pathway in the UK.</p>
+    <div class="levels-grid">
+      <div class="level-card">
+        <div class="lc-badge">Level 1 &amp; 2</div>
+        <div class="lc-title">Foundation &amp; Introductory</div>
+        <p class="lc-desc">BTEC and vocational qualifications. Building basics: structure, writing style, and understanding care principles.</p>
+      </div>
+      <div class="level-card">
+        <div class="lc-badge">Level 3</div>
+        <div class="lc-title">BTEC / Cache / A-Level</div>
+        <p class="lc-desc">Extended Diplomas and A-Levels. We guide on unit criteria, case studies, research tasks, and distinction-level responses.</p>
+      </div>
+      <div class="level-card">
+        <div class="lc-badge">Level 4 &amp; 5</div>
+        <div class="lc-title">HNC / HND / Foundation Degree</div>
+        <p class="lc-desc">Higher nationals and foundation degrees. Academic writing, critical analysis, referencing, and meeting higher-order criteria.</p>
+      </div>
+      <div class="level-card">
+        <div class="lc-badge">Level 6</div>
+        <div class="lc-title">BSc / BA Degree</div>
+        <p class="lc-desc">Undergraduate dissertations, essays, and reflective practice. We help with structure, argument development, and literature reviews.</p>
+      </div>
+      <div class="level-card">
+        <div class="lc-badge">Level 6 &ndash; 7</div>
+        <div class="lc-title">Top-up &amp; PGCE</div>
+        <p class="lc-desc">Degree top-ups and professional education qualifications. High-level academic rigour with practical application.</p>
+      </div>
+      <div class="level-card">
+        <div class="lc-badge">Level 7</div>
+        <div class="lc-title">MSc / MA Postgraduate</div>
+        <p class="lc-desc">Masters-level research, dissertations, and critical appraisal. We support the most demanding academic work at this level.</p>
+      </div>
+      <div class="level-card" style="grid-column:span 2;background:var(--teal-light);border-color:var(--teal-border)">
+        <div class="lc-badge">All Levels</div>
+        <div class="lc-title">Not sure where you sit?</div>
+        <p class="lc-desc">Send us your assignment brief or course details and we&rsquo;ll confirm what level you&rsquo;re working at and exactly how we can help &mdash; no obligation, completely free.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="split-section" id="why">
+  <div class="split-inner">
+    <div>
+      <div class="kicker">Why Writeit</div>
+      <h2 class="sh">We speak your assessor&rsquo;s language.</h2>
+      <p class="ssub" style="margin-bottom:0">We don&rsquo;t just help with writing. We help you understand what&rsquo;s expected &mdash; and deliver it confidently.</p>
+      <div class="why-list">
+        <div class="why-row">
+          <div class="why-icon">
+            <svg viewBox="0 0 24 24"><path d="M12 2l3.09 6.26L22 9.27l-5 4.87 1.18 6.88L12 17.77l-6.18 3.25L7 14.14 2 9.27l6.91-1.01L12 2z"/></svg>
+          </div>
+          <div>
+            <h4>Current with HSC standards &amp; policy</h4>
+            <p>Our team stays up to date with the Care Act, Mental Capacity Act, current safeguarding guidance, NMC standards, and awarding body criteria &mdash; so our support is always relevant.</p>
+          </div>
+        </div>
+        <div class="why-row">
+          <div class="why-icon">
+            <svg viewBox="0 0 24 24"><path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/><circle cx="12" cy="12" r="3"/></svg>
+          </div>
+          <div>
+            <h4>We know what assessors look for</h4>
+            <p>Our tutors have worked as assessors and markers. We guide you to meet Pass, Merit, and Distinction criteria with the exact evidence and language expected at your level.</p>
+          </div>
+        </div>
+        <div class="why-row">
+          <div class="why-icon">
+            <svg viewBox="0 0 24 24"><rect x="3" y="11" width="18" height="11" rx="2"/><path d="M7 11V7a5 5 0 0110 0v4"/></svg>
+          </div>
+          <div>
+            <h4>Completely confidential</h4>
+            <p>Your identity, your work, and your correspondence are always private. We never share anything with third parties &mdash; period.</p>
+          </div>
+        </div>
+        <div class="why-row">
+          <div class="why-icon">
+            <svg viewBox="0 0 24 24"><polyline points="22 12 18 12 15 21 9 3 6 12 2 12"/></svg>
+          </div>
+          <div>
+            <h4>AI-clean, authentic, original work</h4>
+            <p>All work we produce or clean is plagiarism-free and humanised. We reduce AI-generated patterns so your submission reads as your own genuine work.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div>
+      <div class="tcard">
+        <div class="tcard-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="tcard-quote">I was completely lost with my Level 5 assignment on person-centred care. Writeit explained the criteria clearly, helped me find the right sources, and my work came back with a Distinction. Genuinely life-changing support.</p>
+        <div class="tcard-attr">
+          <div class="t-av">AM</div>
+          <div>
+            <div class="t-name">Amara M.</div>
+            <div class="t-role">HND Health &amp; Social Care &mdash; London</div>
+          </div>
+        </div>
+      </div>
+      <div class="tcard">
+        <div class="tcard-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="tcard-quote">My Level 3 BTEC unit on safeguarding was a nightmare. Writeit broke it down, told me exactly what to include at Distinction level, and checked my draft. Passed first time with full marks on the criteria.</p>
+        <div class="tcard-attr">
+          <div class="t-av">TN</div>
+          <div>
+            <div class="t-name">Tolu N.</div>
+            <div class="t-role">BTEC Level 3 HSC &mdash; Birmingham</div>
+          </div>
+        </div>
+      </div>
+      <div class="tcard">
+        <div class="tcard-stars">&#9733;&#9733;&#9733;&#9733;&#9733;</div>
+        <p class="tcard-quote">Used AI to help draft my Masters dissertation introduction and was worried about detection. Writeit rewrote it beautifully &mdash; it sounds exactly like me, properly referenced, and no flags whatsoever.</p>
+        <div class="tcard-attr">
+          <div class="t-av">PO</div>
+          <div>
+            <div class="t-name">Priya O.</div>
+            <div class="t-role">MSc Health &amp; Social Care &mdash; Manchester</div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="process-section" id="process">
+  <div class="steps-wrap">
+    <div style="text-align:center">
+      <div class="kicker" style="justify-content:center">How it works</div>
+      <h2 class="sh" style="text-align:center">Simple, fast, and built around you.</h2>
+    </div>
+    <div class="steps-row">
+      <div class="step-item">
+        <div class="step-n">1</div>
+        <h4>Send your brief</h4>
+        <p>Email us your assignment, unit guide, or just explain what you&rsquo;re stuck on.</p>
+      </div>
+      <div class="step-item">
+        <div class="step-n">2</div>
+        <h4>We assess your needs</h4>
+        <p>We review your level, qualification, and brief &mdash; and tell you exactly how we can help.</p>
+      </div>
+      <div class="step-item">
+        <div class="step-n">3</div>
+        <h4>Agree &amp; start</h4>
+        <p>We agree on what support you need, timeline, and cost &mdash; then we get started immediately.</p>
+      </div>
+      <div class="step-item">
+        <div class="step-n">4</div>
+        <h4>Receive your support</h4>
+        <p>Guidance, feedback, or polished work &mdash; delivered with explanations throughout.</p>
+      </div>
+      <div class="step-item">
+        <div class="step-n">5</div>
+        <h4>Submit with confidence</h4>
+        <p>You submit knowing your work meets the standard. Revisions included until you&rsquo;re happy.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="faq-section" id="faq">
+  <div class="faq-inner">
+    <div style="text-align:center">
+      <div class="kicker" style="justify-content:center">FAQ</div>
+      <h2 class="sh" style="text-align:center">Questions students ask us.</h2>
+    </div>
+    <div class="faq-list">
+      <div class="faq-item">
+        <div class="faq-q">Do you understand Health and Social Care specifically &mdash; not just general writing? <span class="arrow">&#8964;</span></div>
+        <div class="faq-a">Yes, entirely. Our team includes practitioners and educators with direct experience in Health and Social Care. We understand the legislation, frameworks, terminology, and assessment standards specific to HSC qualifications &mdash; this isn&rsquo;t generic writing help.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Can you help me understand my assignment criteria before I start writing? <span class="arrow">&#8964;</span></div>
+        <div class="faq-a">Absolutely &mdash; this is one of the most valuable things we do. Send us your assignment brief and unit specification and we&rsquo;ll explain exactly what is required at your level, what evidence to include, and how to structure your response to hit Pass, Merit, or Distinction.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">I used ChatGPT to help write my assignment. Can you fix it? <span class="arrow">&#8964;</span></div>
+        <div class="faq-a">Yes. We specialise in rewriting and humanising AI-generated content so it reads authentically and naturally. We restructure sentences, vary the language, add genuine academic voice, and properly integrate sources &mdash; so the final work sounds like you and won&rsquo;t be flagged by AI detection tools.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">Is what I send you kept completely private? <span class="arrow">&#8964;</span></div>
+        <div class="faq-a">100%. Everything you share with us &mdash; your name, your course, your work &mdash; is strictly confidential. We never share any client information with third parties, institutions, or anyone else. Your files are handled securely and deleted after your project is complete.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">How quickly can you help me? <span class="arrow">&#8964;</span></div>
+        <div class="faq-a">We work to your deadline. Whether you have two weeks or two days, email us and we&rsquo;ll let you know what&rsquo;s achievable. For urgent requests, we do our best to accommodate same-day or next-day turnaround &mdash; just be upfront about your timeline when you contact us.</div>
+      </div>
+      <div class="faq-item">
+        <div class="faq-q">How much does it cost? <span class="arrow">&#8964;</span></div>
+        <div class="faq-a">Pricing depends on the type of support, the level of your qualification, word count, and turnaround time. We always provide a clear quote before any work begins &mdash; no hidden fees. Email us your brief and we&rsquo;ll come back to you with a price promptly.</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band" id="contact">
+  <h2>Ready to get the support you deserve?</h2>
+  <p>Email us your assignment brief or tell us what you&rsquo;re struggling with. We respond quickly.</p>
+  <div class="cta-email-display"><a href="mailto:writeit.student@gmail.com">writeit.student@gmail.com</a></div>
+  <div class="cta-buttons">
+    <a href="mailto:writeit.student@gmail.com" class="cta-teal">Email us now</a>
+    <a href="mailto:writeit.student@gmail.com?subject=Free%20Enquiry%20%E2%80%93%20Writeit%20Support" class="cta-ghost">Send a free enquiry</a>
+  </div>
+  <p class="cta-note">We aim to respond to all enquiries within a few hours &nbsp;&middot;&nbsp; Monday &ndash; Saturday, 8am &ndash; 9pm UK</p>
+</section>
+
+<footer>
+  <div class="footer-inner">
+    <div class="footer-top">
+      <div>
+        <div class="f-brand">Write<span>it</span></div>
+        <div class="f-tagline">Health &amp; Social Care Tutor Support</div>
+        <p class="f-desc">Specialist academic and tutor support for Health and Social Care students at every level &mdash; Level 1 through to Level 7 &mdash; across the United Kingdom.</p>
+      </div>
+      <div class="f-col">
+        <h5>Services</h5>
+        <a href="#services">Assignment Guidance</a>
+        <a href="#services">Research Support</a>
+        <a href="#services">Proofreading</a>
+        <a href="#services">AI Content Cleaning</a>
+        <a href="#services">Assessor Coaching</a>
+      </div>
+      <div class="f-col">
+        <h5>Levels</h5>
+        <a href="#levels">Level 1 &amp; 2</a>
+        <a href="#levels">Level 3</a>
+        <a href="#levels">Level 4 &amp; 5</a>
+        <a href="#levels">Level 6</a>
+        <a href="#levels">Level 7</a>
+      </div>
+      <div class="f-col">
+        <h5>Contact</h5>
+        <a href="mailto:writeit.student@gmail.com">writeit.student@gmail.com</a>
+        <a href="#faq">FAQ</a>
+        <a href="#">Privacy Policy</a>
+        <a href="#">Terms of Service</a>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span class="f-copy">&copy; 2025 Writeit. All rights reserved.</span>
+      <div class="f-badges">
+        <span class="f-badge">UK Based</span>
+        <span class="f-badge">HSC Specialists</span>
+        <span class="f-badge">Confidential</span>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<script>
+document.querySelectorAll('.faq-q').forEach(function(q){
+  q.addEventListener('click',function(){
+    var item=q.parentElement;
+    var wasOpen=item.classList.contains('open');
+    document.querySelectorAll('.faq-item').forEach(function(i){i.classList.remove('open')});
+    if(!wasOpen)item.classList.add('open');
+  });
+});
+</script>
+</body>
+</html>
